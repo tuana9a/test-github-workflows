@@ -1,0 +1,20 @@
+name: Deploy Application
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    # Assign the correct environment based on the branch
+    environment: ${{ github.ref == 'refs/heads/main' && 'prod' || 'nonprod' }}
+
+    # Use environment-specific variables defined in GitHub
+    env:
+      APP_ENV: ${{ vars.APP_ENV }}
+
+    steps:
+      - name: Deploy
+        run: |
+          echo "Deploying to ${APP_ENV} environment!"
